@@ -1,7 +1,10 @@
 package com.kosis.shop.controller;
 
+import com.kosis.shop.entity.Order;
 import com.kosis.shop.entity.Product;
+import com.kosis.shop.repository.OrderRepository;
 import com.kosis.shop.repository.ProductRepository;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -9,7 +12,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * KOSIS homepage. Product data always comes from the products table
@@ -23,7 +28,14 @@ public class HomeController {
     private ProductRepository productRepository;
 
     @Autowired
+    private OrderRepository orderRepository;
+
+    @Autowired
     private com.kosis.shop.service.CategoryService categoryService;
+
+    /** Số sản phẩm hiện ở mục "Bán chạy" và số sản phẩm tối thiểu thật sự đã bán trước khi phải bù thêm */
+    static final int BEST_SELLER_LIMIT = 8;
+    static final int BEST_SELLER_MIN_REAL = 4;
 
     /** Simple view object for category links (kept for the shared helpers below). */
     public static class Category {
@@ -70,10 +82,38 @@ public class HomeController {
                 .filter(p -> p.getImage() == null || seenImages.add(p.getImage()))
                 .limit(8)
                 .toList());
+        model.addAttribute("bestSellers", bestSellers(all));
         // chip danh mục ở trang chủ: các danh mục đang bật hiện trên menu (do ADMIN quản lý)
         model.addAttribute("collectionCategories", categoryService.menuNames().stream().map(n -> new Category(n, null)).toList());
         model.addAttribute("activePage", "home");
         return "home/index";
+    }
+
+    /**
+     * Sản phẩm bán chạy: xếp theo số lượng đã bán (đơn đã xác nhận, không tính đơn giao thất bại), chỉ lấy sản phẩm đang bán.
+     * Cửa hàng mới ít đơn: nếu có dưới {@value #BEST_SELLER_MIN_REAL} sản phẩm đã bán được thì bù thêm bằng sản phẩm
+     * điểm đánh giá cao nhất để mục này không trống.
+     */
+    private List<Product> bestSellers(List<Product> all) {
+        Map<Long, Product> byId = new LinkedHashMap<>();
+        for (Product p : all) byId.put(p.getId(), p);
+        List<Product> out = new ArrayList<>();
+        for (Object[] row : orderRepository.bestSellingProductIds(Order.STATUS_CONFIRMED, PageRequest.of(0, 40))) {
+            Product p = byId.get(((Number) row[0]).longValue());
+            if (p != null && !out.contains(p)) out.add(p);
+            if (out.size() >= BEST_SELLER_LIMIT) break;
+        }
+        if (out.size() < BEST_SELLER_MIN_REAL) {
+            List<Product> fill = all.stream()
+                    .filter(p -> !out.contains(p))
+                    .sorted(Comparator.comparingDouble(Product::getRating).reversed().thenComparing(Product::getId))
+                    .toList();
+            for (Product p : fill) {
+                if (out.size() >= BEST_SELLER_LIMIT) break;
+                out.add(p);
+            }
+        }
+        return out;
     }
 
     /** Products for one tab of "KOSIS SEASONS": that gender first, then unisex pieces (fills the grid up to {@code limit}). */

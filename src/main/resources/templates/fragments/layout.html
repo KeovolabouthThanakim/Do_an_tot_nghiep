@@ -63,8 +63,15 @@
             </form>
 
             <div class="header-actions">
-                <a class="icon-btn lang-btn" href="?lang=en" data-lang="en" lang="en" hreflang="en" th:if="${#locale.language == 'vi'}" aria-label="Switch to English" title="English">EN</a>
-                <a class="icon-btn lang-btn" href="?lang=vi" data-lang="vi" lang="vi" hreflang="vi" th:unless="${#locale.language == 'vi'}" aria-label="Chuyển sang Tiếng Việt" title="Tiếng Việt">VI</a>
+                <div class="lang-menu" data-lang-menu>
+                    <button type="button" class="icon-btn lang-menu__btn" data-lang-toggle aria-haspopup="true" aria-expanded="false" aria-controls="langMenuList" th:aria-label="#{layout.language}" aria-label="Ngôn ngữ">
+                        <img th:src="${#locale.language == 'en'} ? @{/images/flags/gb.svg} : @{/images/flags/vn.svg}" src="/images/flags/vn.svg" alt="" width="28" height="19">
+                    </button>
+                    <ul class="lang-menu__list" id="langMenuList" hidden>
+                        <li><a href="?lang=vi" data-lang="vi" lang="vi" hreflang="vi" th:classappend="${#locale.language == 'vi'} ? 'is-on'" th:aria-current="${#locale.language == 'vi'} ? 'true'"><img th:src="@{/images/flags/vn.svg}" src="/images/flags/vn.svg" alt="" width="28" height="19"><span>Tiếng Việt</span></a></li>
+                        <li><a href="?lang=en" data-lang="en" lang="en" hreflang="en" th:classappend="${#locale.language == 'en'} ? 'is-on'" th:aria-current="${#locale.language == 'en'} ? 'true'"><img th:src="@{/images/flags/gb.svg}" src="/images/flags/gb.svg" alt="" width="28" height="19"><span>English</span></a></li>
+                    </ul>
+                </div>
                 <button class="icon-btn header-search-open" type="button" aria-label="Tìm kiếm" th:aria-label="#{layout.search}" data-search-open><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></button>
                 <a class="icon-btn wishlist-link" th:href="@{/wishlist}" aria-label="Yêu thích" th:aria-label="#{common.wishlist}">
                     <svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span class="badge-dot" data-wishlist-count hidden>0</span>

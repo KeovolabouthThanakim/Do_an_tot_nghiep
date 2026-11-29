@@ -24,6 +24,19 @@
     window.location.href = u.toString();
   });
 
+  /* ---------- Menu ngôn ngữ (nút cờ): mở/đóng, đóng khi bấm ra ngoài hoặc nhấn Esc ---------- */
+  (function () {
+    var wrap = document.querySelector('[data-lang-menu]');
+    if (!wrap) return;
+    var btn = wrap.querySelector('[data-lang-toggle]');
+    var list = wrap.querySelector('ul');
+    if (!btn || !list) return;
+    function setOpen(open) { list.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    btn.addEventListener('click', function (e) { e.stopPropagation(); setOpen(list.hidden); });
+    document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !list.hidden) { setOpen(false); btn.focus(); } });
+  })();
+
   /* ---------- Toast ---------- */
   var toastTimer;
   function toast(msg, icon) {

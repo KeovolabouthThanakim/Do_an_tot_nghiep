@@ -81,6 +81,28 @@
         </div>
     </section>
 
+    <!-- ===== 3b. BEST SELLERS ===== -->
+    <section class="section arrivals bestsellers" aria-labelledby="best-title" th:if="${!#lists.isEmpty(bestSellers)}">
+        <div class="container container--content">
+            <div class="arrivals__head reveal">
+                <div>
+                    <p class="eyebrow">[[#{home.best.sellers.eyebrow}]]</p>
+                    <h2 class="display" id="best-title">[[#{home.best.sellers.title}]]</h2>
+                </div>
+                <div class="arrows">
+                    <a class="link-underline" th:href="@{/collections}" style="align-self:center;margin-right:12px">[[#{home.view.all}]]</a>
+                    <button class="arrow" type="button" aria-label="Sản phẩm trước" th:aria-label="#{home.previous.products}" data-rail-prev><i class="bi bi-arrow-left"></i></button>
+                    <button class="arrow" type="button" aria-label="Sản phẩm tiếp theo" th:aria-label="#{home.next.products}" data-rail-next><i class="bi bi-arrow-right"></i></button>
+                </div>
+            </div>
+            <div class="rail reveal" data-rail tabindex="0" aria-label="Sản phẩm bán chạy" th:aria-label="#{home.best.sellers.aria}">
+                <th:block th:each="p : ${bestSellers}">
+                    <th:block th:replace="~{fragments/layout :: productCard(${p}, 'arrival')}"></th:block>
+                </th:block>
+            </div>
+        </div>
+    </section>
+
     <!-- ===== 4. FASHION EDITORIAL / CAMPAIGN ===== -->
     <section class="section editorial" aria-labelledby="editorial-title">
         <div class="container container--content">

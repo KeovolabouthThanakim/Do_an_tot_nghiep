@@ -100,6 +100,16 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
                                       @Param("to") LocalDateTime to, Pageable pageable);
 
     /**
+     * Sản phẩm bán chạy mọi thời gian (trang chủ): [productId, tổng số lượng], nhiều -> ít.
+     * Chỉ tính đơn ĐÃ XÁC NHẬN và bỏ các đơn giao không thành công / khách không nhận.
+     */
+    @Query("select i.productId, sum(i.quantity) from Order o join o.items i "
+            + "where o.status = :status and i.productId is not null "
+            + "and (o.shippingStatus is null or o.shippingStatus not in ('RETURNED', 'REFUSED')) "
+            + "group by i.productId order by sum(i.quantity) desc, i.productId desc")
+    List<Object[]> bestSellingProductIds(@Param("status") String status, Pageable pageable);
+
+    /**
      * Thống kê theo từng tài khoản (trang khách hàng): [username, tổng số đơn, tổng tiền các đơn ĐÃ XÁC NHẬN].
      */
     @Query("select o.username, count(o), coalesce(sum(case when o.status = :status then o.totalAmount else 0 end), 0) "
