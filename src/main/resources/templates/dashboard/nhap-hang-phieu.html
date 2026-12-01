@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title th:text="'Phiếu nhập hàng ' + ${imp.code} + ' - KOSIS'">Phiếu nhập hàng - KOSIS</title>
+    <title th:text="'Phiếu nhập hàng ' + ${imp.code} + ' - ZAZASHOP'">Phiếu nhập hàng - ZAZASHOP</title>
     <style>
         :root { --ink: #1a1a1a; --muted: #6b6b6b; --line: #d9d9d9; --soft: #f5f3ef; }
         * { box-sizing: border-box; }
@@ -56,7 +56,7 @@
 
 <div class="sheet">
     <div class="head">
-        <div class="brand">KOSIS<small>Phiếu nhập kho</small></div>
+        <div class="brand"><img src="/images/brand/ZAZASHOP-Primary-Transparent.png" th:src="@{/images/brand/ZAZASHOP-Primary-Transparent.png}" alt="ZAZASHOP" style="height:56px;width:auto;display:block"><small>Phiếu nhập kho</small></div>
         <div class="title">
             <h1>Phiếu nhập hàng</h1>
             <div class="code" th:text="'Số: ' + ${imp.code}">Số: NH00001</div>
@@ -117,7 +117,7 @@
         <div><b>Thủ kho</b><span>(Ký, ghi rõ họ tên)</span><div class="space"></div></div>
     </div>
 
-    <div class="foot" th:text="'Phiếu tạo lúc ' + ${#temporals.format(imp.createdAt, 'dd/MM/yyyy HH:mm')} + ' · KOSIS Admin'">Phiếu tạo lúc</div>
+    <div class="foot" th:text="'Phiếu tạo lúc ' + ${#temporals.format(imp.createdAt, 'dd/MM/yyyy HH:mm')} + ' · ZAZASHOP Admin'">Phiếu tạo lúc</div>
 </div>
 
 </body>

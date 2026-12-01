@@ -10,4 +10,4 @@ shop.bank.account-name=CHANGE_ME
 #spring.mail.password=CHANGE_ME
 #spring.mail.properties.mail.smtp.auth=true
 #spring.mail.properties.mail.smtp.starttls.enable=true
-#kosis.base-url=http://localhost:8080
+#zazashop.base-url=http://localhost:8080

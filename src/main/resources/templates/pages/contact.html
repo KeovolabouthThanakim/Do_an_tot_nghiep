@@ -5,17 +5,17 @@
 <th:block th:replace="~{fragments/layout :: header}"></th:block>
 <main id="main">
 <div class="container container--content">
-    <div class="page-head"><p class="eyebrow">[[#{common.customer.service}]]</p><h1 class="display">[[#{contact.contact.kosis}]]</h1><p>[[#{contact.have.a.question.about.an}]]</p></div>
+    <div class="page-head"><p class="eyebrow">[[#{common.customer.service}]]</p><h1 class="display">[[#{contact.contact.zazashop}]]</h1><p>[[#{contact.have.a.question.about.an}]]</p></div>
 
     <!-- Kênh liên hệ nhanh -->
     <div class="ct-channels">
         <a class="ct-ch" th:if="${!#strings.isEmpty(contactEmail)}" th:href="'mailto:' + ${contactEmail}">
             <i class="bi bi-envelope" aria-hidden="true"></i><b>Email</b>
-            <span th:text="${contactEmail}">hello@kosis.example</span><em>[[#{contact.send.an.email}]] <i class="bi bi-arrow-up-right"></i></em>
+            <span th:text="${contactEmail}">zazashoponline1@gmail.com</span><em>[[#{contact.send.an.email}]] <i class="bi bi-arrow-up-right"></i></em>
         </a>
         <a class="ct-ch" th:if="${!#strings.isEmpty(contactPhone)}" th:href="'tel:' + ${#strings.replace(contactPhone, ' ', '')}">
             <i class="bi bi-telephone" aria-hidden="true"></i><b>[[#{contact.phone}]]</b>
-            <span th:text="${contactPhone}">1900 1234</span><em>[[#{contact.call.now}]] <i class="bi bi-arrow-up-right"></i></em>
+            <span th:text="${contactPhone}">0932490710</span><em>[[#{contact.call.now}]] <i class="bi bi-arrow-up-right"></i></em>
         </a>
         <a class="ct-ch" th:if="${!#strings.isEmpty(contactAddress)}" th:href="@{https://www.google.com/maps/search/(api=1,query=${contactAddress})}" target="_blank" rel="noopener">
             <i class="bi bi-geo-alt" aria-hidden="true"></i><b>Showroom</b>
@@ -62,7 +62,7 @@
         <!-- Cột phải -->
         <aside class="ct-side">
             <div class="ct-photo">
-                <img th:src="@{/images/editorial/kosis-fabric-brand-detail.jpg}" alt="" loading="lazy">
+                <img th:src="@{/images/editorial/zazashop-fabric-brand-detail.jpg}" alt="" loading="lazy">
                 <p>[[#{contact.visit.our.showroom.to.try}]]</p>
             </div>
             <div class="ct-help">

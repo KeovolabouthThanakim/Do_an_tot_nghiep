@@ -1,5 +1,5 @@
 /* ==========================================================================
-   KOSIS storefront behaviour (vanilla ES6, no dependencies)
+   ZAZASHOP storefront behaviour (vanilla ES6, no dependencies)
    header · drawer · search · tabs · rail · wishlist (tài khoản + trình duyệt) · quick view · add to bag
    newsletter · product gallery / size / colour / quantity · reveal on scroll
    ========================================================================== */
@@ -9,8 +9,8 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var FALLBACK_IMG = '/images/products/placeholder.svg';
-  /* Chuỗi giao diện theo ngôn ngữ: layout.html (fragment "scripts") nạp window.KOSIS_I18N từ messages*.properties (key js.*) */
-  var KI = window.KOSIS_I18N || {};
+  /* Chuỗi giao diện theo ngôn ngữ: layout.html (fragment "scripts") nạp window.ZAZASHOP_I18N từ messages*.properties (key js.*) */
+  var KI = window.ZAZASHOP_I18N || {};
   var LOCALE = (document.documentElement.lang || 'vi').toLowerCase().indexOf('en') === 0 ? 'en-US' : 'vi-VN';
   function tr(key, fallback, n) { var s = KI[key] != null ? KI[key] : fallback; return n === undefined ? s : String(s).replace('{0}', n); }
 
@@ -48,11 +48,11 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { el.classList.remove('is-show'); }, 2600);
   }
-  window.kosisToast = toast;
+  window.zazashopToast = toast;
 
   /* Notification toast: shows 2 seconds then disappears by itself (falls back to the bottom toast if the dialog script is missing) */
   function popup(msg, type, opts) {
-    if (window.KosisDialog) return window.KosisDialog.alert(msg, Object.assign({ type: type }, opts || {}));
+    if (window.ZazashopDialog) return window.ZazashopDialog.alert(msg, Object.assign({ type: type }, opts || {}));
     toast(msg, type === 'error' || type === 'warn' ? 'bi-exclamation-circle' : 'bi-check2-circle');
     return Promise.resolve();
   }
@@ -182,9 +182,9 @@
      Chưa đăng nhập: lưu trên trình duyệt (localStorage).
      Đã đăng nhập: lưu vào tài khoản trên server (đổi thiết bị vẫn còn); localStorage chỉ là bản sao để vẽ nhanh,
      và danh sách đã lưu trên trình duyệt trước khi đăng nhập được gộp vào tài khoản. */
-  var WL_KEY = 'kosis_wishlist';
-  var WL_OWNER_KEY = 'kosis_wishlist_owner';
-  var authMeta = $('meta[name="kosis-auth"]');
+  var WL_KEY = 'zazashop_wishlist';
+  var WL_OWNER_KEY = 'zazashop_wishlist_owner';
+  var authMeta = $('meta[name="zazashop-auth"]');
   var WL_USER = authMeta ? authMeta.getAttribute('content') : '';
   var csrfMeta = $('meta[name="_csrf"]'), csrfHeaderMeta = $('meta[name="_csrf_header"]');
   function wlRead() { try { var v = JSON.parse(localStorage.getItem(WL_KEY) || '[]'); return Array.isArray(v) ? v.map(String) : []; } catch (e) { return []; } }
@@ -203,7 +203,7 @@
       if (i) { i.classList.toggle('bi-heart-fill', on); i.classList.toggle('bi-heart', !on); }
       b.setAttribute('aria-label', on ? tr('wlRemove', 'Bỏ khỏi yêu thích') : tr('wlAdd', 'Thêm vào yêu thích'));
     });
-    $$('[data-wishlist-count]').forEach(function (c) { c.textContent = list.length; c.hidden = list.length === 0; });
+    $$('[data-wishlist-count]').forEach(function (c) { c.textContent = list.length; c.hidden = false; });
     var grid = $('[data-wishlist-grid]');
     if (grid) {
       var shown = 0;
@@ -246,8 +246,22 @@
     }
     toast(i > -1 ? tr('wlRemoved', 'Đã bỏ khỏi yêu thích') : tr('wlSaved', 'Đã lưu vào yêu thích'), i > -1 ? 'bi-heart' : 'bi-heart-fill');
   });
+  /* Bỏ id cũ (sản phẩm đã xoá / ẩn / chờ nhập hàng) khỏi bản lưu trên trình duyệt để số trên biểu tượng tim luôn đúng */
+  function wlPrune() {
+    var list = wlRead();
+    if (!list.length) return Promise.resolve();
+    var q = new URLSearchParams();
+    list.forEach(function (id) { q.append('ids', id); });
+    return fetch('/wishlist/check?' + q.toString(), { credentials: 'same-origin' })
+      .then(function (r) { if (!r.ok) throw new Error('check ' + r.status); return r.json(); })
+      .then(function (data) {
+        var ok = (data.ids || []).map(String);
+        var clean = list.filter(function (id) { return ok.indexOf(id) > -1; });
+        if (clean.length !== list.length) { wlWrite(clean); wlPaint(); }
+      }).catch(function () { /* giữ nguyên nếu lỗi mạng */ });
+  }
   wlPaint();
-  wlSync();
+  wlPrune().then(wlSync);
 
   /* ---------- Add to bag (AJAX) ---------- */
   function updateCartBadge(count) {

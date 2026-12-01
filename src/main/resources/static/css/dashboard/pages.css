@@ -1,5 +1,5 @@
 /* ==========================================================================
-   KOSIS dashboard – giao diện mới cho: Tổng quan, Đơn hàng, Giao hàng
+   ZAZASHOP dashboard – giao diện mới cho: Tổng quan, Đơn hàng, Giao hàng
    (dùng thêm sau style.css; mọi class bắt đầu bằng x-)
    ========================================================================== */
 
@@ -165,7 +165,7 @@
 
 
 /* ==========================================================================
-   KOSIS dashboard – giao diện mới cho: Kho hàng, Trả hàng, Khách hàng
+   ZAZASHOP dashboard – giao diện mới cho: Kho hàng, Trả hàng, Khách hàng
    ========================================================================== */
 
 /* ---------- dùng chung ---------- */
@@ -304,7 +304,7 @@
 
 
 /* ==========================================================================
-   KOSIS dashboard – Chi tiết đơn hàng
+   ZAZASHOP dashboard – Chi tiết đơn hàng
    ========================================================================== */
 .x-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .x-actions .btn-primary-dark, .x-actions .x-btn { height: 42px; }
@@ -414,7 +414,7 @@
 
 
 /* ==========================================================================
-   KOSIS dashboard – Mã giảm giá (voucher.html)
+   ZAZASHOP dashboard – Mã giảm giá (voucher.html)
    ========================================================================== */
 .vc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); gap: 16px; padding: 20px 24px 24px; }
 .vc-grid[hidden] { display: none; }
@@ -516,7 +516,7 @@
 
 
 /* ==========================================================================
-   KOSIS dashboard – Nhân viên (nhan-vien.html, nhan-vien-form.html)
+   ZAZASHOP dashboard – Nhân viên (nhan-vien.html, nhan-vien-form.html)
    ========================================================================== */
 .sf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; padding: 20px 24px 24px; }
 .sf { display: grid; gap: 16px; padding: 20px 22px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
@@ -655,7 +655,7 @@
 
 
 /* ==========================================================================
-   KOSIS dashboard – Liên hệ (lien-he.html): danh sách dạng hàng, bấm để mở
+   ZAZASHOP dashboard – Liên hệ (lien-he.html): danh sách dạng hàng, bấm để mở
    ========================================================================== */
 .ct-list { display: flex; flex-direction: column; }
 .ct { position: relative; border-bottom: 1px solid var(--line); transition: background .2s; }

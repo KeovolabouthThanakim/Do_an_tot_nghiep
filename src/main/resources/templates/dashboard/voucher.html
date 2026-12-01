@@ -3,16 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mã giảm giá - KOSIS Admin</title>
+    <title>Mã giảm giá - ZAZASHOP Admin</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&amp;display=swap" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link rel="stylesheet" th:href="@{/css/dashboard/style.css}" href="../../static/css/dashboard/style.css">
     <link rel="stylesheet" th:href="@{/css/dashboard/pages.css}" href="../../static/css/dashboard/pages.css">
-    <link rel="stylesheet" th:href="@{/css/kosis/dialog.css}">
-    <script th:src="@{/js/kosis-dialog.js}" defer></script>
+    <link rel="stylesheet" th:href="@{/css/zazashop/dialog.css}">
+    <script th:src="@{/js/zazashop-dialog.js}" defer></script>
 </head>
 <body>
 
@@ -103,7 +104,7 @@
                     <div class="vc-main">
                         <div class="vc-head">
                             <button type="button" class="vc-code" data-copy th:attr="data-copy=${v.code}" title="Bấm để sao chép mã">
-                                <span th:text="${v.code}">KOSIS10</span><i class="bi bi-copy"></i>
+                                <span th:text="${v.code}">ZAZASHOP10</span><i class="bi bi-copy"></i>
                             </button>
                             <span class="status-pill done" th:if="${v.usable}">Đang dùng được</span>
                             <span class="status-pill rejected" th:unless="${v.usable}"
@@ -168,7 +169,7 @@
                 <div class="form-grid">
                     <div class="form-field full">
                         <label for="vcCode">Mã <small>— chữ không dấu, số, gạch ngang/dưới (3-30 ký tự)</small></label>
-                        <input type="text" id="vcCode" name="code" required maxlength="30" placeholder="VD: KOSIS10" autocomplete="off" style="text-transform:uppercase">
+                        <input type="text" id="vcCode" name="code" required maxlength="30" placeholder="VD: ZAZASHOP10" autocomplete="off" style="text-transform:uppercase">
                     </div>
 
                     <div class="form-field full">
@@ -220,7 +221,7 @@
                 <article class="vc is-on vc-mini">
                     <div class="vc-stub"><span class="vc-val" id="pvVal">10%</span><span class="vc-kind" id="pvKind">giảm theo %</span></div>
                     <div class="vc-main">
-                        <div class="vc-head"><span class="vc-code static"><span id="pvCode">KOSIS10</span></span></div>
+                        <div class="vc-head"><span class="vc-code static"><span id="pvCode">ZAZASHOP10</span></span></div>
                         <p class="vc-desc" id="pvDesc">Mô tả sẽ hiện ở đây</p>
                         <div class="x-tags vc-tags">
                             <span class="x-chip" id="pvMin"><i class="bi bi-bag"></i> Mọi đơn hàng</span>

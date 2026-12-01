@@ -1,4 +1,4 @@
-# KOSIS image library
+# ZAZASHOP image library
 
 Folders follow the project brief: `logo/ hero/ products/ collections/ editorial/ brands/ banners/`.
 
@@ -8,7 +8,7 @@ Folders follow the project brief: `logo/ hero/ products/ collections/ editorial/
 | `products/` | 24 product cut-outs on white (4:5) + `placeholder.svg` |
 | `collections/` | Model / lifestyle photography used in grids, banners and avatars |
 | `editorial/` | Texture and campaign detail photos |
-| `logo/` | `kosis-logo.svg` (the header uses live text so it stays crisp) |
+| `logo/` | `zazashop-logo.svg`; brand PNGs are in `brand/` |
 
 Every photo is a `.jpg` (the site no longer uses `.webp`).
 
@@ -19,6 +19,6 @@ photography with the SAME file names (hero >= 2400 px wide, products >= 1200 x 1
 needs to change.
 
 **Update (2026-11-04).** hero/, collections/ (except `model-womens-bag-look`) and editorial/ were replaced with the
-images from `kosis_non_product_high_quality_jpg.zip`, upscaled 4x with ESPCN super-resolution + light sharpening
+images from `zazashop_non_product_high_quality_jpg.zip`, upscaled 4x with ESPCN super-resolution + light sharpening
 (hero capped at 2400 px wide). The source crops were still small (134-706 px), so these are sharper than before but are
 not true high-resolution photos; replace them with real photography using the same file names when available.

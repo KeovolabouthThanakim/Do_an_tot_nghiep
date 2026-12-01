@@ -542,7 +542,7 @@
                 if (r.ok && r.data && r.data.ok) {
                     closeDialog();
                     useInForm(r.data);
-                    if (window.KosisDialog) window.KosisDialog.alert('Đã tạo sản phẩm "' + r.data.name + '". Nhập số lượng và giá nhập rồi lưu phiếu để sản phẩm lên kệ.', { type: 'success' });
+                    if (window.ZazashopDialog) window.ZazashopDialog.alert('Đã tạo sản phẩm "' + r.data.name + '". Nhập số lượng và giá nhập rồi lưu phiếu để sản phẩm lên kệ.', { type: 'success' });
                 } else {
                     showError((r.data && r.data.error) || 'Không tạo được sản phẩm. Phiên đăng nhập có thể đã hết hạn, hãy tải lại trang rồi thử lại.');
                 }
@@ -557,7 +557,7 @@
     })();
 
     function warn(msg) {
-        if (window.KosisDialog) window.KosisDialog.alert(msg, { type: 'error' });
+        if (window.ZazashopDialog) window.ZazashopDialog.alert(msg, { type: 'error' });
         else alert(msg);
     }
 

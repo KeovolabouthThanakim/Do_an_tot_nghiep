@@ -3,16 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chi tiết đơn hàng - KOSIS Admin</title>
+    <title>Chi tiết đơn hàng - ZAZASHOP Admin</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&amp;display=swap" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link rel="stylesheet" th:href="@{/css/dashboard/style.css}" href="../../static/css/dashboard/style.css">
     <link rel="stylesheet" th:href="@{/css/dashboard/pages.css}" href="../../static/css/dashboard/pages.css">
-    <link rel="stylesheet" th:href="@{/css/kosis/dialog.css}">
-    <script th:src="@{/js/kosis-dialog.js}" defer></script>
+    <link rel="stylesheet" th:href="@{/css/zazashop/dialog.css}">
+    <script th:src="@{/js/zazashop-dialog.js}" defer></script>
 </head>
 <body>
 
@@ -108,7 +109,7 @@
                     <div class="x-sum">
                         <div><span>Tạm tính</span><b th:text="${#numbers.formatInteger(order.itemsTotal, 0, 'POINT')} + '₫'">890.000₫</b></div>
                         <div class="disc" th:if="${order.discountAmount > 0}">
-                            <span>Mã giảm giá <span class="x-chip gold" th:if="${order.voucherCode != null}" th:text="${order.voucherCode}">KOSIS10</span></span>
+                            <span>Mã giảm giá <span class="x-chip gold" th:if="${order.voucherCode != null}" th:text="${order.voucherCode}">ZAZASHOP10</span></span>
                             <b th:text="'-' + ${#numbers.formatInteger(order.discountAmount, 0, 'POINT')} + '₫'">-89.000₫</b>
                         </div>
                         <div><span>Phí vận chuyển</span>
@@ -284,7 +285,7 @@
             <div class="inv-stage">
             <div class="inv-body">
                 <header class="inv-head">
-                    <div><div class="inv-brand">KOSIS</div><div class="inv-sub">Cửa hàng thời trang trực tuyến</div></div>
+                    <div><div class="inv-brand"><img src="/images/brand/ZAZASHOP-Primary-Transparent.png" th:src="@{/images/brand/ZAZASHOP-Primary-Transparent.png}" alt="ZAZASHOP" class="brand-logo"></div><div class="inv-sub">Cửa hàng thời trang trực tuyến</div></div>
                     <div class="inv-title"><b>HÓA ĐƠN ĐẶT HÀNG</b><span th:text="'#' + ${order.orderCode}">#KS000001</span>
                         <small th:if="${!#strings.isEmpty(order.invoiceDateText)}" th:text="'Ngày xuất: ' + ${order.invoiceDateText}">Ngày xuất: 29/10/2026 15:00</small></div>
                 </header>
@@ -333,7 +334,7 @@
                     <div class="inv-grand"><span>Tổng thanh toán</span><b th:text="${#numbers.formatInteger(order.totalAmount, 0, 'POINT')} + '₫'">0₫</b></div>
                 </div>
 
-                <p class="inv-foot">Cảm ơn bạn đã mua sắm tại KOSIS. Đổi trả trong <th:block th:text="${order.effectiveReturnDays(returnWindowDays)}">7</th:block> ngày kể từ khi nhận hàng.<br>
+                <p class="inv-foot">Cảm ơn bạn đã mua sắm tại ZAZASHOP. Đổi trả trong <th:block th:text="${order.effectiveReturnDays(returnWindowDays)}">7</th:block> ngày kể từ khi nhận hàng.<br>
                     <small>Hóa đơn xác nhận đơn hàng đặt trên website, không phải hóa đơn VAT.</small></p>
             </div>
             </div>

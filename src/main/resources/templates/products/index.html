@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi" th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security6">
-<head th:replace="~{fragments/layout :: head(${pageTitle + ' | KOSIS'}, 'shop')}"></head>
+<head th:replace="~{fragments/layout :: head(${pageTitle + ' | ZAZASHOP'}, 'shop')}"></head>
 <body>
 <th:block th:replace="~{fragments/layout :: header}"></th:block>
 
@@ -9,7 +9,7 @@
     <section class="banner" th:if="${heroImage != null}">
         <img th:src="@{${heroImage + '.jpg'}}" alt="" fetchpriority="high">
         <div class="banner__in">
-            <p class="eyebrow" th:text="${pageEyebrow}">KOSIS</p>
+            <p class="eyebrow" th:text="${pageEyebrow}">ZAZASHOP</p>
             <h1 class="display" th:text="${pageTitle}">Collection</h1>
             <p th:if="${pageLede != null}" th:text="${pageLede}">Lede</p>
         </div>

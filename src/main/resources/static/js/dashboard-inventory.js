@@ -200,7 +200,7 @@
 
     /* ---------- FORM: THƯ VIỆN ẢNH (thêm bao nhiêu ảnh cũng được) ---------- */
     function notify(msg) {
-        if (window.KosisDialog) window.KosisDialog.alert(msg, { type: 'error' }); else window.alert(msg);
+        if (window.ZazashopDialog) window.ZazashopDialog.alert(msg, { type: 'error' }); else window.alert(msg);
     }
 
     var gallery = document.getElementById('gallery');

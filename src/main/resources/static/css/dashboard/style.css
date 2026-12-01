@@ -1,6 +1,6 @@
 /* ==========================================================================
-   KOSIS — Admin dashboard
-   Same design language as the storefront (css/kosis/base.css):
+   ZAZASHOP — Admin dashboard
+   Same design language as the storefront (css/zazashop/base.css):
    Inter + Playfair Display, white surfaces on #f7f7f7, hairline #e8e8e8 borders,
    black pill buttons, warm gold accent #b69a79, 14px / 10px radii.
    Class names are unchanged, so every dashboard template keeps working.
@@ -598,3 +598,8 @@ table { border-collapse: collapse; }
 /* Nhập hàng: nút xuất phiếu trong chi tiết phiếu */
 .im-slip-link { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 12.5px; font-weight: 500; color: var(--dark); text-decoration: none; transition: background .2s, color .2s, border-color .2s; }
 .im-slip-link:hover { background: var(--dark); border-color: var(--dark); color: #fff; }
+
+/* ZAZASHOP logo */
+.brand-logo--side { height: 58px; width: auto; max-width: 100%; display: block; }
+.inv-brand .brand-logo { height: 54px; width: auto; }
+@media (max-width: 900px) { .brand-logo--side { height: 36px; } }
